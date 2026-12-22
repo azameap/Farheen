@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 new notification</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow:hidden;background:#0f2414;font-family:system-ui,sans-serif}
+#note{position:fixed;z-index:3;top:24px;left:50%;transform:translateX(-50%);width:min(360px,92vw);
+ display:flex;gap:12px;align-items:center;text-align:left;border:0;border-radius:18px;padding:14px;
+ background:#fff;color:#111;font:inherit;cursor:pointer;box-shadow:0 12px 32px #0008;animation:drop .7s ease-out}
+#icon{width:44px;height:44px;border-radius:50%;background:#d6336c;color:#fff;display:grid;place-items:center;font-weight:700}
+small{display:block;color:#666}
+@keyframes drop{from{top:-100px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#inbox{position:fixed;inset:0;margin:auto;width:min(420px,100vw);height:100%;overflow:auto;background:#fff;color:#111}
+#inbox[hidden]{display:none}
+#inbox h1{padding:20px 16px;font-size:1.6rem}
+.row{display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;border:0;border-top:1px solid #eee;background:none;font:inherit;text-align:left;color:inherit}
+.row i{flex:none;width:44px;height:44px;border-radius:50%;background:#7a869a;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+#azam{background:#fff0f5;cursor:pointer}
+#azam i{background:#d6336c}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}
+.screen[hidden]{display:none}
+#crash{background:#0b3d91;color:#fff;font-family:monospace;font-size:1.1rem;animation:shake .15s linear 8}
+#call{font:inherit;padding:14px 20px;border:2px solid #fff;background:#fff;color:#0b3d91;cursor:pointer}
+@keyframes shake{25%{translate:-8px 4px}75%{translate:8px -4px}}
+#load{background:#0b1b3d;color:#fff}
+#bar{width:min(320px,80vw);height:18px;accent-color:#4de8ff}
+#pop{position:absolute;margin:0 24px;padding:24px;border-radius:16px;background:#fff;color:#111;font-size:1.2rem;box-shadow:0 12px 40px #000a}
+#pop[hidden]{display:none}
+#map{padding:0}
+#map svg{width:100%;height:100%}
+#box{position:fixed;z-index:5;left:50%;top:40%;transform:translate(-50%,-50%);width:min(340px,90vw);padding:24px;border-radius:16px;background:#fff;color:#111;text-align:center;font-size:1.2rem;box-shadow:0 12px 40px #000a}
+#box[hidden]{display:none}
+#boxBtn{margin-top:16px;padding:12px 18px;font:inherit;border:0;border-radius:10px;background:#d6336c;color:#fff;cursor:pointer}
+#boxBtn[hidden]{display:none}
+#phone{background:#10202e;color:#fff}
+#end{width:72px;height:72px;border-radius:50%;background:#e03131;display:grid;place-items:center;font-size:2rem;rotate:135deg}
+#black{background:#000;color:#fff;font:2rem monospace}
+#rain{position:fixed;inset:0;background:#fff}
+#rain[hidden]{display:none}
+</style>
+</head>
+<body>
+<button id="note">
+  <span id="icon">A</span>
+  <span><b>Azam</b><small>sent you something. Tap to open.</small></span>
+</button>
+<div id="inbox" hidden>
+  <h1>Messages</h1>
+  <button class="row" id="azam"><i>A</i><span><b>Azam</b><small>Click here to see the message</small></span></button>
+  <div class="row"><i>M</i><span><b>Mom</b><small>get home early</small></span></div>
+  <div class="row"><i>G</i><span><b>Guddu</b><small>did you deposit the cheque</small></span></div>
+  <div class="row"><i>Z</i><span><b>Zara</b><small>paper was worst today</small></span></div>
+  <div class="row"><i>G</i><span><b>GMC Srinagar group</b><small>Farheen has topped the exam</small></span></div>
+  <div class="row"><i>J</i><span><b>JKBANK</b><small>Your account has been credited with ₹1,00,00,000 for your service to the society</small></span></div>
+  <div class="row"><i>L</i><span><b>Lewis Hamilton</b><small>Sending you two passes for my upcoming race. Come with Azam</small></span></div>
+  <div class="row"><i>B</i><span><b>BookMyShow</b><small>Thank you for booking 2 tickets for DUNE 3 at INOX Shivpora. Your ID number is IJKH1452</small></span></div>
+  <div class="row"><i>C</i><span><b>CAT EXP</b><small>Thank you for shopping with us</small></span></div>
+</div>
+<div id="crash" class="screen" hidden>
+  <h2>⚠ System error</h2>
+  <p>We are really sorry, there is a temporary glitch in the system.</p>
+  <button id="call">Click here to call the expert</button>
+</div>
+
+<div id="load" class="screen" hidden>
+  <h2>Loading...</h2>
+  <progress id="bar" max="100" value="0"></progress>
+  <h2 id="pct">0%</h2>
+  <p id="pop" role="status" hidden>We are connecting you to your nearest expert</p>
+</div>
+
+<div id="map" class="screen" hidden>
+  <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map showing Azam">
+    <rect width="400" height="500" fill="#e8ecdf"/>
+    <path d="M-10 90Q110 130 180 90T410 120" fill="none" stroke="#9fd0ee" stroke-width="34"/>
+    <rect x="30" y="300" width="110" height="90" rx="14" fill="#bfe0ad"/>
+    <rect x="260" y="170" width="100" height="70" rx="14" fill="#bfe0ad"/>
+    <path d="M0 250H400M200 0V500M0 430L400 340M80 0L130 500M320 0L280 500" fill="none" stroke="#fff" stroke-width="14"/>
+    <circle cx="200" cy="250" r="12" fill="#d90429" stroke="#fff" stroke-width="4"/>
+    <circle cx="200" cy="250" r="12" fill="none" stroke="#d90429" stroke-width="3">
+      <animate attributeName="r" values="12;34" dur="1.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="160" y="194" width="80" height="30" rx="15" fill="#14213d"/>
+    <text x="200" y="214" text-anchor="middle" fill="#fff" font-size="15" font-family="system-ui">Azam</text>
+  </svg>
+</div>
+
+<div id="box" role="status" hidden><p id="boxText"></p><button id="boxBtn" hidden></button></div>
+<div id="phone" class="screen" hidden><p id="state">Calling...</p><h2>Azam</h2><h2>6006192903</h2><div id="end">✆</div></div>
+<div id="black" class="screen" hidden><p id="l1"></p><p id="l2"></p></div>
+<canvas id="rain" hidden></canvas>
+
+<script>
+const $ = id => document.getElementById(id);
+$("note").onclick = () => { $("note").remove(); $("inbox").hidden = false; };
+$("azam").onclick = () => { $("inbox").remove(); $("crash").hidden = false; };
+$("call").onclick = () => {
+  $("crash").remove();
+  $("load").hidden = false;
+  let n = 0;
+  const tick = () => {
+    $("bar").value = ++n;
+    $("pct").textContent = n + "%";
+    if (n < 100) return setTimeout(tick, n === 69 ? 3000 : 40);
+    $("pop").hidden = false;
+    setTimeout(showMap, 2500);
+  };
+  tick();
+};
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function box(text, label, action) {
+  $("boxText").textContent = text;
+  $("box").hidden = false;
+  $("boxBtn").hidden = !label;
+  $("boxBtn").textContent = label || "";
+  $("boxBtn").onclick = () => { $("box").hidden = true; action(); };
+}
+async function type(el, text) {
+  for (const ch of text) { el.textContent += ch; await wait(150); }
+}
+async function showMap() {
+  $("load").remove(); $("map").hidden = false;
+  await wait(2500);
+  box("You can connect with our expert on call");
+  await wait(2500);
+  $("box").hidden = true; $("map").remove(); $("phone").hidden = false;
+  await wait(4000);
+  $("state").textContent = "Call disconnected";
+  await wait(1000);
+  $("phone").remove(); $("black").hidden = false;
+  await wait(2000);
+  await type($("l1"), "Hi, Farheen");
+  await wait(1000);
+  await type($("l2"), "I am Sorry");
+  await wait(2000);
+  $("black").remove();
+  box("Looks like the system has been recovered.", "Check if it's working properly", shower);
+}
+function shower() {
+  const c = $("rain"), g = c.getContext("2d");
+  c.hidden = false;
+  const W = c.width = innerWidth, H = c.height = innerHeight;
+  const colors = ["#d90429", "#ff5c8a", "#ff99bb", "#9d4edd", "#ffb703"];
+  const pile = Array(Math.ceil(W / 20)).fill(H);
+  const done = document.createElement("canvas");
+  done.width = W; done.height = H;
+  const d = done.getContext("2d");
+  let falling = [];
+  function flower(t, f) {
+    t.fillStyle = f.c;
+    for (let i = 0; i < 5; i++) {
+      const a = f.a + i * 1.256;
+      t.beginPath(); t.ellipse(f.x + Math.cos(a) * 9, f.y + Math.sin(a) * 9, 10, 7, a, 0, 7); t.fill();
+    }
+    t.fillStyle = "#ffe066"; t.beginPath(); t.arc(f.x, f.y, 5, 0, 7); t.fill();
+  }
+  (function frame() {
+    const full = Math.min(...pile) < H * .55;
+    if (!full) for (let i = 0; i < Math.ceil(W / 300); i++)
+      falling.push({ x: Math.random() * W, y: -20, v: 4 + Math.random() * 4, a: Math.random() * 6, c: colors[Math.random() * colors.length | 0] });
+    g.clearRect(0, 0, W, H);
+    g.drawImage(done, 0, 0);
+    falling = falling.filter(f => {
+      f.y += f.v; f.a += .04;
+      const i = f.x / 20 | 0;
+      if (f.y >= pile[i] - 10) {
+        flower(d, f);
+        pile[i] -= 14;
+        return false;
+      }
+      flower(g, f);
+      return true;
+    });
+    if (falling.length || !full) requestAnimationFrame(frame);
+    else g.drawImage(done, 0, 0);
+  })();
+}
+</script>
+</body>
+</html>
